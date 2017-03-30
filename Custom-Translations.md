@@ -29,7 +29,7 @@ add_filter( 'gettext', function( $translated_text, $text, $domain ) {
 
 ![screenshot](https://cloud.githubusercontent.com/assets/134939/24510270/bc038482-1536-11e7-9ec4-a8e666de8e43.png)
 
-2. Next, go to the “Loco Translate” page for the Site Reviews plugin and click, “New language”:
+2. Next, go to the “Loco Translate” page for the Site Reviews plugin and click, “New language”.
 
 ![screenshot](https://cloud.githubusercontent.com/assets/134939/24510396/16911284-1537-11e7-9149-d8b85d0c2694.png)
 
