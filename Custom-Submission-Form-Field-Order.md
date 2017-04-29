@@ -13,9 +13,9 @@ add_filter( 'site-reviews/addon/views/file', function( $file, $view ) {
 }, 10, 2 );
 ```
 
-### 2. Save the following code to a new file in your theme directory located at: `{YOUR_THEME_DIRECTORY}/site-reviews/submit-form.php`
+### 2. Save the following code to a new file in your theme directory
 
-For example, if you are using the official WordPress Twenty Seventeen theme, you should create the file in the following path: `/wp-content/themes/twentyseventeen/site-reviews/submit-form.php`
+**For example:** if you are using the official WordPress Twenty Seventeen theme, you should create the file in the following path: `/wp-content/themes/twentyseventeen/site-reviews/submit-form.php`
 
 ```php
 <?php defined( 'WPINC' ) || die; ?>
