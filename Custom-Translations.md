@@ -1,6 +1,6 @@
 You have two options available to translate text, the first is with a plugin such as [Loco Translate](https://wordpress.org/plugins/loco-translate/), the second is through adding a custom function to your theme's `functions.php` file.
 
-## Option 1: functions.php
+### Option 1: functions.php
 
 The following snippet changes the "Submit your review" button text: 
 
@@ -23,7 +23,7 @@ add_filter( 'gettext', function( $translated_text, $text, $domain ) {
 }, 20, 3 );
 ```
 
-## Option 2: [Loco Translate](https://wordpress.org/plugins/loco-translate/) plugin
+### Option 2: [Loco Translate](https://wordpress.org/plugins/loco-translate/) plugin
 
 1. The first thing to do it determine your “Site Language”. In the screenshot below, you can see that my site language is “English (United States)”.
 
