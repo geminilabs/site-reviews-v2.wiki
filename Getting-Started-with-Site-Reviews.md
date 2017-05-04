@@ -1,1 +1,2 @@
 [![Screencast](https://cloud.githubusercontent.com/assets/134939/25728803/5fcd11ee-30ff-11e7-857e-cd9152e4da18.png)](https://www.dropbox.com/s/bpo4h079ok2oyfk/screencast.mp4?dl=0)
+Best viewed with Safari.
