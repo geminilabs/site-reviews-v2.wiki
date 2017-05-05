@@ -14,7 +14,7 @@ add_filter( 'gettext', function( $translated_text, $text, $domain ) {
 
     $translations = [
         'Submit your review' => __( 'Make it so!', 'site-reviews-custom' ),
-        // add your custom translations here ...
+        // add any other custom translations here ...
     ];
 
     return ( $domain == 'site-reviews' && array_key_exists( $translated_text, $translations ))
