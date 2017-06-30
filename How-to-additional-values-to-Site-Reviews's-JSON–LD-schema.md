@@ -24,5 +24,5 @@ add_filter( "site-reviews/schema/LocalBusiness", function( array $schema, array 
     $schema['priceRange'] = '$$$-$$$$';
     $schema['telephone'] = '+18006927753';
     return $schema;
-});
+}, 10, 2 );
 ```
