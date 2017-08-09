@@ -23,100 +23,102 @@ add_filter( 'site-reviews/addon/views/file', function( $file, $view ) {
 <form method="post" action="" name="glsr-<?= $form_id; ?>" class="<?= $class; ?>">
 <?php
 
+    echo $html->renderField(['type' => 'honeypot']);
+
     /**
      * ---------------------------------------------------------------------------------------------
      * You can re-order the following fields to change the order they are displayed
      */
 
-    // Name field
-    $html->renderField([
-        'type' => 'text',
-        'name' => 'name',
-        'errors' => $errors,
-        'label' => $db->getOption( 'settings.reviews-form.name.label' ),
-        'placeholder' => $db->getOption( 'settings.reviews-form.name.placeholder' ),
-        'prefix' => false,
-        'render' => !in_array( 'name', $exclude ),
-        'required' => true,
-        'suffix' => $form_id,
-        'value' => $values['name'],
-    ]);
-
-    // Email field
-    $html->renderField([
-        'type' => 'email',
-        'name' => 'email',
-        'errors' => $errors,
-        'label' => $db->getOption( 'settings.reviews-form.email.label' ),
-        'placeholder' => $db->getOption( 'settings.reviews-form.email.placeholder' ),
-        'prefix' => false,
-        'render' => !in_array( 'email', $exclude ),
-        'required' => true,
-        'suffix' => $form_id,
-        'value' => $values['email'],
-    ]);
-
-    // Title field
-    $html->renderField([
-        'type' => 'text',
-        'name' => 'title',
-        'errors' => $errors,
-        'label' => $db->getOption( 'settings.reviews-form.title.label' ),
-        'placeholder' => $db->getOption( 'settings.reviews-form.title.placeholder' ),
-        'prefix' => false,
-        'render' => !in_array( 'title', $exclude ),
-        'required' => true,
-        'suffix' => $form_id,
-        'value' => $values['title'],
-    ]);
-
-    // Review field
-    $html->renderField([
-        'type' => 'textarea',
-        'name' => 'content',
-        'errors' => $errors,
-        'label' => $db->getOption( 'settings.reviews-form.content.label' ),
-        'placeholder' => $db->getOption( 'settings.reviews-form.content.placeholder' ),
-        'prefix' => false,
-        'rows' => 5,
-        'render' => !in_array( 'content', $exclude ),
-        'required' => true,
-        'suffix' => $form_id,
-        'value' => $values['content'],
-    ]);
-
     // Rating field
-    $html->renderField([
-        'type' => 'select',
-        'name' => 'rating',
-        'class' => 'glsr-star-rating',
-        'errors' => $errors,
-        'label' => $db->getOption( 'settings.reviews-form.rating.label' ),
-        'prefix' => false,
-        'render' => !in_array( 'rating', $exclude ),
-        'suffix' => $form_id,
-        'value' => $values['rating'],
-        'options' => [
+    echo $html->renderField([
+        'type'       => 'select',
+        'name'       => 'rating',
+        'class'      => 'glsr-star-rating',
+        'errors'     => $errors,
+        'label'      => __( 'Your overall rating', 'site-reviews' ),
+        'prefix'     => false,
+        'render'     => !in_array( 'rating', $exclude ),
+        'suffix'     => $form_id,
+        'value'      => $values['rating'],
+        'options'    => [
             ''  => __( 'Select a Rating', 'site-reviews' ),
             '5' => __( 'Excellent', 'site-reviews' ),
-            '4' => __( 'Very Good', 'site-reviews' ),
+            '4' => __( 'Very good', 'site-reviews' ),
             '3' => __( 'Average', 'site-reviews' ),
             '2' => __( 'Poor', 'site-reviews' ),
             '1' => __( 'Terrible', 'site-reviews' ),
         ],
     ]);
 
+    // Title field
+    echo $html->renderField([
+        'type'        => 'text',
+        'name'        => 'title',
+        'errors'      => $errors,
+        'label'       => __( 'Title of your review', 'site-reviews' ),
+        'placeholder' => __( 'Summarize your review or highlight an interesting detail', 'site-reviews' ),
+        'prefix'      => false,
+        'render'      => !in_array( 'title', $exclude ),
+        'required'    => true,
+        'suffix'      => $form_id,
+        'value'       => $values['title'],
+    ]);
+
+    // Review field
+    echo $html->renderField([
+        'type'        => 'textarea',
+        'name'        => 'content',
+        'errors'      => $errors,
+        'label'       => __( 'Your review', 'site-reviews' ),
+        'placeholder' => __( 'Tell people your review', 'site-reviews' ),
+        'prefix'      => false,
+        'rows'        => 5,
+        'render'      => !in_array( 'content', $exclude ),
+        'required'    => true,
+        'suffix'      => $form_id,
+        'value'       => $values['content'],
+    ]);
+
+    // Name field
+    echo $html->renderField([
+        'type'        => 'text',
+        'name'        => 'name',
+        'errors'      => $errors,
+        'label'       => __( 'Your name', 'site-reviews' ),
+        'placeholder' => __( 'Tell us your name', 'site-reviews' ),
+        'prefix'      => false,
+        'render'      => !in_array( 'name', $exclude ),
+        'required'    => true,
+        'suffix'      => $form_id,
+        'value'       => $values['name'],
+    ]);
+
+    // Email field
+    echo $html->renderField([
+        'type'        => 'email',
+        'name'        => 'email',
+        'errors'      => $errors,
+        'label'       => __( 'Your email', 'site-reviews' ),
+        'placeholder' => __( 'Tell us your email', 'site-reviews' ),
+        'prefix'      => false,
+        'render'      => !in_array( 'email', $exclude ),
+        'required'    => true,
+        'suffix'      => $form_id,
+        'value'       => $values['email'],
+    ]);
+
     // Terms field
-    $html->renderField([
-        'type' => 'checkbox',
-        'name' => 'terms',
-        'errors' => $errors,
-        'options' => $db->getOption( 'settings.reviews-form.terms.label' ),
-        'prefix' => false,
-        'render' => !in_array( 'terms', $exclude ),
-        'required' => true,
-        'suffix' => $form_id,
-        'value' => $values['terms'],
+    echo $html->renderField([
+        'type'       => 'checkbox',
+        'name'       => 'terms',
+        'errors'     => $errors,
+        'options'    => __( 'This review is based on my own experience and is my genuine opinion.', 'site-reviews' ),
+        'prefix'     => false,
+        'render'     => !in_array( 'terms', $exclude ),
+        'required'   => true,
+        'suffix'     => $form_id,
+        'value'      => $values['terms'],
     ]);
 
     /**
@@ -124,53 +126,52 @@ add_filter( 'site-reviews/addon/views/file', function( $file, $view ) {
      * ---------------------------------------------------------------------------------------------
      */
 
-    $html->renderField([
-        'type' => 'hidden',
-        'name' => 'action',
+    echo $html->renderField([
+        'type'   => 'hidden',
+        'name'   => 'action',
         'prefix' => false,
-        'value' => 'post-review',
+        'value'  => 'post-review',
     ]);
 
-    $html->renderField([
-        'type' => 'hidden',
-        'name' => 'form_id',
+    echo $html->renderField([
+        'type'   => 'hidden',
+        'name'   => 'form_id',
         'prefix' => false,
-        'value' => $form_id,
+        'value'  => $form_id,
     ]);
 
-    $html->renderField([
-        'type' => 'hidden',
-        'name' => 'assign_to',
+    echo $html->renderField([
+        'type'   => 'hidden',
+        'name'   => 'assign_to',
         'prefix' => false,
-        'value' => $assign_to,
+        'value'  => $assign_to,
     ]);
 
-    $html->renderField([
-        'type' => 'hidden',
-        'name' => 'category',
+    echo $html->renderField([
+        'type'   => 'hidden',
+        'name'   => 'category',
         'prefix' => false,
-        'value' => $category,
+        'value'  => $category,
     ]);
 
-    $html->renderField([
-        'type' => 'hidden',
-        'name' => 'excluded',
+    echo $html->renderField([
+        'type'   => 'hidden',
+        'name'   => 'excluded',
         'prefix' => false,
-        'value' => esc_attr( json_encode( $exclude )),
+        'value'  => esc_attr( json_encode( $exclude )),
     ]);
 
     wp_nonce_field( 'post-review' );
 
     if( $message ) {
-        printf( '<div class="glsr-form-messages%s">%s</div>', ( $errors ? ' gslr-has-errors' : '' ), $message );
+        printf( '<div class="glsr-form-messages%s">%s</div>', ( $errors ? ' gslr-has-errors' : '' ), wpautop( $message ));
     }
 
-    $html->renderField([
-        'type' => 'submit',
+    echo $html->renderField([
+        'type'   => 'submit',
         'prefix' => false,
-        'value' => __( 'Submit your review', 'site-reviews' ),
+        'value'  => __( 'Submit your review', 'site-reviews' ),
     ]);
 
 ?>
 </form>
-```
