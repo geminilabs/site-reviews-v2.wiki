@@ -23,7 +23,7 @@ add_filter( 'site-reviews/validate/review/submission', function( $result, $reque
             'value' => $request['email'],
         ]],
     ]);
-    return count( $reviews ) > 0
+    return count( $reviews ) >= 1
         ? __( 'You have already submitted a review.', 'custom-text' )
         : $result;
 }, 10, 2 );
