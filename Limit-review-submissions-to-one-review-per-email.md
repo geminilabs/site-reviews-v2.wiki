@@ -1,4 +1,4 @@
-This code snippet must be put into your theme's `functions.php` file.
+This code snippet should be put into your theme's `functions.php` file.
 
 This code will limit submitted reviews to only one review per email submitted, provided the submission form is set to automatically assign submitted reviews to a page or post.
 
