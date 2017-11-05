@@ -4,4 +4,4 @@ Welcome to the Site Reviews wiki!
 - [Custom Submission Form Field Order](https://github.com/geminilabs/site-reviews/wiki/Custom-Submission-Form-Field-Order)
 - [How to additional values to Site Reviews's JSON-LD schema](https://github.com/geminilabs/site-reviews/wiki/How-to-additional-values-to-Site-Reviews's-JSON%E2%80%93LD-schema)
 - [How to disable the star rating on the submission form](https://github.com/geminilabs/site-reviews/wiki/How-to-disable-the-star-rating-on-the-submission-form)
-- [How to limit review submissions to one review per email](https://github.com/geminilabs/site-reviews/wiki/Limit-review-submissions-to-one-review-per-email)
+- [How to limit review submissions to one review per email](https://github.com/geminilabs/site-reviews/wiki/How-to-limit-review-submissions-to-one-review-per-email)
