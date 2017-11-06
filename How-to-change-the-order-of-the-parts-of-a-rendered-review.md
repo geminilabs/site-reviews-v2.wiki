@@ -1,0 +1,28 @@
+Add the following filter hook to your theme's `functions.php` file, then change the order of the `$orderOfParts` array inside this function to suit your needs.
+
+```php
+/**
+ * Site Reviews: Change the order of the parts of a rendered review
+ *
+ * @param string $renderedReview
+ * @param array $renderedParts
+ * @return string
+ */
+add_filter( 'site-reviews/rendered/review', function( $renderedReview, $renderedParts ) {
+    // Change the order of this array to change the order of the review parts 
+    $orderOfParts = [
+        'title',
+        'meta',
+        'review',
+        'avatar',
+        'author',
+        'response',
+    ];
+    $sortedParts = array_replace( array_flip( $orderOfParts ), $renderedParts );
+    return sprintf( '<div class="glsr-review">%s</div>',
+        array_reduce( $sortedParts, function( $carry, $part ) {
+            return $carry.$part;
+        })
+    );
+}, 10, 2 );
+```
