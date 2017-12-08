@@ -6,3 +6,4 @@ Welcome to the Site Reviews wiki!
 - [How to change the order of the parts of a rendered review](https://github.com/geminilabs/site-reviews/wiki/How-to-change-the-order-of-the-parts-of-a-rendered-review)
 - [How to disable the star rating on the submission form](https://github.com/geminilabs/site-reviews/wiki/How-to-disable-the-star-rating-on-the-submission-form)
 - [How to limit review submissions to one review per email](https://github.com/geminilabs/site-reviews/wiki/How-to-limit-review-submissions-to-one-review-per-email)
+- [How to query and sort posts/pages that have assigned reviews by their ranking](https://github.com/geminilabs/site-reviews/wiki/How-to-query-and-sort-posts-pages-that-have-assigned-reviews-by-their-ranking)
