@@ -9,6 +9,9 @@ You have two options to add these additional missing values:
 Here is an example of how to use a filter hook in your theme's functions.php file to add the missing telephone, address, and priceRange values to a LocalBusiness schema: 
 
 ```php
+/**
+ * Adds the address, priceRange, and telephone to a LocalBusiness schema
+ */
 add_filter( "site-reviews/schema/LocalBusiness", function( $schema ) {
     $schema['address'] = [
         '@type' => 'PostalAddress',
