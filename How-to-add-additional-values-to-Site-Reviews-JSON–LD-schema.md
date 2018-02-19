@@ -59,7 +59,8 @@ add_filter( "site-reviews/schema/LocalBusiness", function( $schema ) {
     ];
     $metaValues = (array) get_metadata( get_post_type(), get_the_ID() );
     $meta = shortcode_atts( array_fill_keys( array_keys( $defaults ), '' ), $metaValues );
-    if( empty( array_filter( $meta ))) {
+    $filteredMeta = array_filter( $meta );
+    if( empty( $filteredMeta )) {
         $meta = $defaults;
     }
     $schema['address'] = [
