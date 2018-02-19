@@ -10,9 +10,10 @@ Here is an example of how to use a filter hook in your theme's functions.php fil
 
 ```php
 /**
- * Adds the address, priceRange, and telephone to a LocalBusiness schema
+ * Adds the address, priceRange, and telephone to a LocalBusiness schema.
  */
 add_filter( "site-reviews/schema/LocalBusiness", function( $schema ) {
+    // Make sure to change these values to your own!
     $schema['address'] = [
         '@type' => 'PostalAddress',
         'streetAddress' => '1 Infinite Loop',
@@ -26,6 +27,54 @@ add_filter( "site-reviews/schema/LocalBusiness", function( $schema ) {
     ];
     $schema['priceRange'] = '$$$-$$$$';
     $schema['telephone'] = '+18006927753';
+    return $schema;
+});
+```
+Here is a more advanced example that allows you to have different schema values for each post:
+
+```php
+/**
+ * Adds the address, priceRange, and telephone to a LocalBusiness schema from Custom Fields.
+ * If no schema Custom Fields have been set, it will use the defaults.
+ * Available Custom Field keys to use are:
+ * - street
+ * - city
+ * - state
+ * - zipcode
+ * - countrycode
+ * - pricerange
+ * - telephone
+ * @see https://codex.wordpress.org/Custom_Fields
+ */
+add_filter( "site-reviews/schema/LocalBusiness", function( $schema ) {
+    // Make sure to change these default values to your own!
+    $defaults = [
+        'street' => '1 Infinite Loop',
+        'city' => 'Cupertino',
+        'state' => 'CA',
+        'zipcode' => '95014',
+        'countrycode' => 'US',
+        'pricerange' => '$$$-$$$$',
+        'telephone' => '+18006927753',
+    ];
+    $metaValues = (array) get_metadata( get_post_type(), get_the_ID() );
+    $meta = shortcode_atts( array_fill_keys( array_keys( $defaults ), '' ), $metaValues );
+    if( empty( array_filter( $meta ))) {
+        $meta = $defaults;
+    }
+    $schema['address'] = [
+        '@type' => 'PostalAddress',
+        'streetAddress' => $meta['street'],
+        'addressLocality' => $meta['city'],
+        'addressRegion' => $meta['state'],
+        'postalCode' => $meta['zipcode'],
+        'addressCountry' => [
+            '@type' => 'Country',
+            'name' => $meta['countrycode'],
+        ],
+    ];
+    $schema['priceRange'] = $meta['pricerange'];
+    $schema['telephone'] = $meta['telephone'];
     return $schema;
 });
 ```
