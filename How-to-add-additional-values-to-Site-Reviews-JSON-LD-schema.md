@@ -57,10 +57,11 @@ add_filter( "site-reviews/schema/LocalBusiness", function( $schema ) {
         'pricerange' => '$$$-$$$$',
         'telephone' => '+18006927753',
     ];
-    $metaValues = (array) get_metadata( get_post_type(), get_the_ID() );
+    $metaValues = array_map( function( $value ) {
+        return is_array( $value ) ? reset( $value ) : $value;
+    }, get_post_meta( get_the_ID() ));
     $meta = shortcode_atts( array_fill_keys( array_keys( $defaults ), '' ), $metaValues );
-    $filteredMeta = array_filter( $meta );
-    if( empty( $filteredMeta )) {
+    if( !array_filter( $meta )) {
         $meta = $defaults;
     }
     $schema['address'] = [
