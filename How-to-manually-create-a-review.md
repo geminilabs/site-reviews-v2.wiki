@@ -31,7 +31,8 @@ function createSiteReview( array $reviewValues, $reviewCategory = '' ) {
     $post_id = $database->createReview( $review, $command );
     $database->setReviewMeta( $post_id, $newReviewCategory );
 }
-```Example usage:
+```
+Example usage:
 
 ```php
 createSiteReview([
