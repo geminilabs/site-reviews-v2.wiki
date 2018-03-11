@@ -14,7 +14,7 @@ function createSiteReview( array $reviewValues, $reviewCategory = '' ) {
     if( !function_exists( 'glsr_resolve' ))return;
     $database = glsr_resolve( 'Database' );
     $user = wp_get_current_user();
-    $review = wp_parse_args( $newReview, [
+    $review = wp_parse_args( $reviewValues, [
         'author' => $user->exists() ? $user->display_name : '',
         'email' => $user->exists() ? $user->user_email : '',
         'assigned_to' => '',
