@@ -10,7 +10,7 @@
  * @param string $reviewCategory The taxonomy ID or slug
  * @return void
  */
-function createReview( array $reviewValues, $reviewCategory = '' ) {
+function createSiteReview( array $reviewValues, $reviewCategory = '' ) {
     if( !function_exists( 'glsr_resolve' ))return;
     $database = glsr_resolve( 'Database' );
     $user = wp_get_current_user();
@@ -31,4 +31,14 @@ function createReview( array $reviewValues, $reviewCategory = '' ) {
     $post_id = $database->createReview( $review, $command );
     $database->setReviewMeta( $post_id, $newReviewCategory );
 }
+```Example usage:
+
+```php
+createSiteReview([
+    'author' => 'Jane Doe',
+    'email' => 'jane@doe.com',
+    'content' => 'This is my review.',
+    'rating' => '5',
+    'title' => 'Amazing Service!',
+]);
 ```
