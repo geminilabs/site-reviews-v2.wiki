@@ -29,7 +29,7 @@ function createSiteReview( array $reviewValues, $reviewCategory = '' ) {
         array_fill_keys( ['_wp_http_referer', 'assign_to', 'blacklisted', 'category', 'content', 'email', 'form_id', 'name', 'rating', 'title'], '' )
     );
     $post_id = $database->createReview( $review, $command );
-    $database->setReviewMeta( $post_id, $newReviewCategory );
+    $database->setReviewMeta( $post_id, $reviewCategory );
 }
 ```
 Example usage:
