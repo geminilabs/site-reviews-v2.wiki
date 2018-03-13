@@ -25,10 +25,7 @@ function createSiteReview( array $reviewValues, $reviewCategory = '' ) {
         'title' => '',
     ]);
     $review['avatar'] = get_avatar_url( $review['email'] );
-    $command = new GeminiLabs\SiteReviews\Commands\SubmitReview(
-        array_fill_keys( ['_wp_http_referer', 'assign_to', 'blacklisted', 'category', 'content', 'email', 'form_id', 'name', 'rating', 'title'], '' )
-    );
-    $post_id = $database->createReview( $review, $command );
+    $post_id = $database->createReview( $review, (object)['blacklisted' => false] );
     $database->setReviewMeta( $post_id, $reviewCategory );
 }
 ```
