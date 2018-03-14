@@ -34,9 +34,9 @@ Example usage:
 ```php
 $reviewData = [
     'author' => 'Jane Doe',
+    'content' => 'This is my review.',
     'date' => gmdate( 'Y-m-d H:i:s', strtotime( '01-06-2013' )),
     'email' => 'jane@doe.com',
-    'content' => 'This is my review.',
     'rating' => '5',
     'title' => 'Amazing Service!',
 ];
