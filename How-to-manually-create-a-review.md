@@ -32,11 +32,16 @@ function createSiteReview( array $reviewValues, $reviewCategory = '' ) {
 Example usage:
 
 ```php
-createSiteReview([
+$reviewData = [
     'author' => 'Jane Doe',
+    'date' => gmdate( 'Y-m-d H:i:s', strtotime( '01-06-2013' )),
     'email' => 'jane@doe.com',
     'content' => 'This is my review.',
     'rating' => '5',
     'title' => 'Amazing Service!',
-]);
+];
+$reviewCategoryId = 13; // can also be a slug
+createSiteReview( $reviewData, $reviewCategoryId );
 ```
+
+Please note: If you have the "Require Approval" setting enabled in the Site Review settings, any review created manually will automatically be created with a unapproved/pending status.
