@@ -1,21 +1,6 @@
-### 1. Add the following code to your theme's `functions.php` file
-```php
-/**
- * This hook replaces the submission form with a custom one in your theme directory.
- * @return string
- */
-add_filter( 'site-reviews/addon/views/file', function( $file, $view ) {
-    $customFile = sprintf( '%s/site-reviews/submit-form.php', get_stylesheet_directory() );
-    if( $view == 'submit/index' && file_exists( $customFile )) {
-        return $customFile;
-    }
-    return $file;
-}, 10, 2 );
-```
+Create a custom submission form template in your theme directory using the code below, and save it in the following location: `{your_active_theme}/site-reviews/submit/index.php`
 
-### 2. Save the following code to a new file in your theme directory
-
-**For example:** if you are using the official WordPress Twenty Seventeen theme, you should create the file in the following path: `/wp-content/themes/twentyseventeen/site-reviews/submit-form.php`
+**For example:** if you are using the official WordPress Twenty Seventeen theme, you should create the file in the following path: `/wp-content/themes/twentyseventeen/site-reviews/submit/index.php`
 
 ```php
 <?php defined( 'WPINC' ) || die; ?>
