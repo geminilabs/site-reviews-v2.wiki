@@ -1,3 +1,5 @@
+### PLEASE NOTE: This method will only work in Site Reviews v2! Once Site Reviews v3 is released, this method will no longer work.
+
 Create a custom submission form template in your theme directory using the code below, and save it in the following location: `{your_active_theme}/site-reviews/submit/index.php`
 
 **For example:** if you are using the official WordPress Twenty Seventeen theme, you should create the file in the following path: `/wp-content/themes/twentyseventeen/site-reviews/submit/index.php`
