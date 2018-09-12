@@ -77,7 +77,7 @@ function create_site_review_version_3( array $reviewValues ) {
         'title' => '',
     ]);
     return glsr( 'Database\ReviewManager' )->create(
-        new GeminiLabs\SiteReviews\Commands\CreateReview( $review );
+        new GeminiLabs\SiteReviews\Commands\CreateReview( $review )
     );
 }
 ```
