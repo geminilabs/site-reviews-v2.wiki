@@ -1,4 +1,4 @@
-### PLEASE NOTE: These instructions are only for Site Reviews v2! Once Site Reviews v3 is released, this method will no longer work and an updated example will be provided.
+### PLEASE NOTE: These instructions are only for Site Reviews v2! Once Site Reviews v3 is released this method will no longer work and an updated example will be provided.
 
 ```php
 /**
