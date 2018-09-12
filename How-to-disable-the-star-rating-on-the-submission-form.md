@@ -1,3 +1,5 @@
+**PLEASE NOTE: These instructions are only for Site Reviews v2! Once Site Reviews v3 is released, this method will no longer be needed as you will be able to un-require the rating field from the settings, and hide the rating field with the widget/shortcode.**
+
 The star-rating in Site Reviews is central to the functionality of the plugin which is why is is required. It determines the overall score, the reviews that are shown, and the meta schema for search engines.
 
 However, if disabling the star-rating is absolutely necessary, this page explains how to do it.
