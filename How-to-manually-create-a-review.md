@@ -14,7 +14,7 @@ Please note: If you have the "Require Approval" setting enabled in the Site Revi
  * @param string $reviewCategory The taxonomy ID or slug
  * @return void
  */
-function createSiteReview( array $reviewValues, $reviewCategory = '' ) {
+function create_site_review_version_2( array $reviewValues, $reviewCategory = '' ) {
     if( !function_exists( 'glsr_resolve' ))return;
     $database = glsr_resolve( 'Database' );
     $user = wp_get_current_user();
@@ -45,7 +45,7 @@ $reviewData = [
     'title' => 'Amazing Service!',
 ];
 $reviewCategoryId = 13; // can also be a slug
-createSiteReview( $reviewData, $reviewCategoryId );
+create_site_review_version_2( $reviewData, $reviewCategoryId );
 ```
 
 ### These instructions are for Site Reviews v3.0:
@@ -64,7 +64,7 @@ createSiteReview( $reviewData, $reviewCategoryId );
  *     title => the review title
  * @return false|GeminiLabs\SiteReviews\Review
  */
-function createSiteReview( array $reviewValues ) {
+function create_site_review_version_3( array $reviewValues ) {
     if( !function_exists( 'glsr' ))return;
     $user = wp_get_current_user();
     $review = wp_parse_args( $reviewValues, [
@@ -85,12 +85,12 @@ function createSiteReview( array $reviewValues ) {
 Example usage:
 
 ```php
-$newReview = createSiteReview([
+$review = create_site_review_version_3([
     'name' => 'Jane Doe',
     'content' => 'This is my review.',
     'date' => gmdate( 'Y-m-d H:i:s', strtotime( '01-06-2013' )),
     'email' => 'jane@doe.com',
-    'rating' => '5',
+    'rating' => 5,
     'title' => 'Amazing Service!',
 ]);
 ```
