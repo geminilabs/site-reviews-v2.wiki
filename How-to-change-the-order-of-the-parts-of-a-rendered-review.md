@@ -1,4 +1,4 @@
-### PLEASE NOTE: This method will only work in Site Reviews v2! Once Site Reviews v3 is released, this method will no longer work. Instead, you will use a custom template in your theme as shown in the v3.0 documentation.
+### PLEASE NOTE: This method will only work in Site Reviews v2! Once Site Reviews v3 is released, this method will no longer work. Instead, you will use a custom "review.php" template in your theme as shown in the v3.0 documentation.
 
 Add the following filter hook to your theme's `functions.php` file, then change the order of the `$orderOfParts` array inside this function to suit your needs.
 
