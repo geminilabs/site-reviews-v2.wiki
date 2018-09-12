@@ -1,6 +1,6 @@
 Add this to your active theme's functions.php file:
 
-**For Site Reviews v2 only**
+**For Site Reviews v2 only:**
 ```php
 /**
  * Use this if you are using Site Review v2
@@ -18,7 +18,7 @@ add_filter( 'get_the_excerpt', function( $excerpt, $post ) {
 }, 10, 2 );
 ```
 
-**For Site Reviews v3.0 only**
+**For Site Reviews v3.0 only:**
 
 ```php
 /**
