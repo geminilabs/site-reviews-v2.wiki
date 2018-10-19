@@ -1,6 +1,6 @@
 Site Reviews allows you sort your posts/pages/custom_post_types that have assigned reviews by their overall rating. This is useful, for instance, if you have products with assigned reviews and you wish to show the ones with the highest rating at the top of the page. Site Reviews uses an bayesian algorithm to determine the ranking.
 
-Here is an example of how to make a WordPress query to sort by rank:
+Here is an example of how to make a WordPress query to sort a custom post_type called "product" by rank:
 
 ```php
 $products = new WP_Query([
